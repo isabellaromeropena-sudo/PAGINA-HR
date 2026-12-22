@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HR Visión Empresarial Óptica</title>
+<meta name="description" content="Óptica en Palmira con más de 10 años de experiencia en salud visual: monturas, lentes, examen visual computarizado y cotizador en línea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: negro cálido + blanco marfil + dorado metálico. Secciones alternadas oscuro/claro.
+   Display: Bodoni Moda (contraste alto, aire de joyería). Cuerpo: Jost (geométrica, limpia).
+   Momento central: tabla optométrica con una lupa que revela nitidez. */
+:root{
+  --ink:#0c0b09; --ink2:#15130e; --ink3:#211e15;
+  --paper:#fbf9f4; --paper2:#f1ece0;
+  --gold:#c6a04a; --gold-hi:#ecd18a; --gold-lo:#8d6c24; --gold-dk:#6f5216;
+  --text:#1b1812; --mute:#655e4e; --line:#e3dbc4;
+  --f-display:'Bodoni Moda','Didot','Bodoni 72','Times New Roman',serif;
+  --f-body:'Jost','Helvetica Neue',Arial,sans-serif;
+  --gold-grad:linear-gradient(120deg,#8d6c24 0%,#e8cd84 32%,#b98f35 56%,#f3dfa2 80%,#9c7a2c 100%);
+  --gold-grad-lt:linear-gradient(120deg,#6f5216 0%,#a67f26 50%,#7c5c1a 100%);
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="astigF" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="astigB" stdDeviation="0 0"/></filter></defs></svg>
+
+<div class="topbar" id="demoBar" hidden><strong>Vista previa con datos de ejemplo.</strong> Las monturas, precios, fotos y datos reales se cargan desde «Administrar».</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="HR Visión Empresarial Óptica, ir al inicio">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#c6a04a" stroke-width="1.5"/><circle cx="24" cy="24" r="18" fill="none" stroke="#c6a04a" stroke-width=".6" opacity=".6"/><text x="24" y="30" text-anchor="middle" font-family="Bodoni Moda,serif" font-size="17" font-weight="600" fill="#ecd18a">HR</text></svg>
+      <span><b>HR VISIÓN</b><small>Empresarial · Óptica</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#monturas">Monturas</a></li>
+        <li><a href="#defectos">Defectos</a></li>
+        <li><a href="#lentes">Lentes</a></li>
+        <li><a href="#examen">Examen</a></li>
+        <li><a href="#aprende">Aprende</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-gold sm navcta" href="#cotizar">Cotizar</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" hidden>
+  <a href="#monturas">Monturas</a><a href="#defectos">Defectos visuales</a><a href="#lentes">Lentes y precios</a><a href="#cotizar">Cotizar</a><a href="#examen">Examen visual</a><a href="#aprende">Aprende</a><a href="#nosotros">Nosotros</a><a href="#galeria">Galería</a><a href="#ubicacion">Ubicación</a>
+</div>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="hero dark" id="inicio" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Óptica y salud visual · Palmira</p>
+      <h1 id="h1">Mira el mundo con total <em>claridad</em></h1>
+      <p class="lead">Más de 10 años cuidando la salud visual de personas y empresas. Desde el 15 de agosto de 2026, también en nuestra óptica de Palmira.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#monturas">Ver monturas</a>
+        <a class="btn btn-line" href="#cotizar">Armar mi cotización</a>
+      </div>
+    </div>
+    <figure class="chart-fig">
+      <div class="chart" id="chart" aria-hidden="true">
+        <div class="layer blur">
+          <div class="crow" style="font-size:21cqw"><span class="t">E</span><small>20/200</small></div>
+          <div class="crow" style="font-size:14.5cqw"><span class="t">F P</span><small>20/100</small></div>
+          <div class="crow" style="font-size:10.5cqw"><span class="t">T O Z</span><small>20/70</small></div>
+          <div class="crow" style="font-size:7.8cqw"><span class="t">L P E D</span><small>20/50</small></div>
+          <div class="crow" style="font-size:5.9cqw"><span class="t">P E C F D</span><small>20/40</small></div>
+          <div class="crow" style="font-size:4.5cqw"><span class="t">E D F C Z P</span><small>20/30</small></div>
+          <div class="crow" style="font-size:3.5cqw"><span class="t">F E L O P Z D</span><small>20/25</small></div>
+        </div>
+        <div class="layer sharp"></div>
+        <div class="lens"></div>
+      </div>
+      <figcaption>Mueve la lupa sobre la tabla: así se ve hasta la letra más pequeña con la graduación correcta.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>+10 años</b><span>de experiencia en salud visual</span></div>
+    <div><b>Empresas</b><span>brigadas de salud visual y trabajo extramural</span></div>
+    <div><b>15 ago 2026</b><span>abrimos nuestro punto físico en Palmira</span></div>
+  </div>
+</div>
+
+<!-- ============ MONTURAS ============ -->
+<section id="monturas" aria-labelledby="t-mont">
+  <div class="wrap">
+    <p class="eyebrow">Colección</p>
+    <h2 class="title" id="t-mont">Monturas con <em>carácter</em></h2>
+    <p class="lead">Elige la que va contigo: filtra por género, material, color o precio. Pasa el cursor (o toca la montura) para verla de lado; el lente lo define la recomendación de la optómetra.</p>
+    <div class="tools">
+      <label class="search"><span class="sr">Buscar montura</span><input id="fq" class="field" type="search" placeholder="Buscar por nombre, color, material o proveedor" autocomplete="off"></label>
+      <select id="fmat" class="field narrow" aria-label="Filtrar por material"><option value="">Todos los materiales</option></select>
+      <select id="fcol" class="field narrow" aria-label="Filtrar por color" hidden><option value="">Todos los colores</option></select>
+      <select id="fprice" class="field narrow" aria-label="Filtrar por precio" hidden></select>
+      <select id="fsort" class="field narrow" aria-label="Ordenar">
+        <option value="rec">Recomendadas</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="az">Nombre A–Z</option>
+      </select>
+    </div>
+    <div class="chips" id="fcats" role="group" aria-label="Categoría"></div>
+    <p class="count" id="fcount" aria-live="polite"></p>
+    <div class="grid-frames" id="fgrid"></div>
+    <p class="note">Precios de montura de referencia. Pueden variar según disponibilidad; confírmalos con nosotros.</p>
+  </div>
+</section>
+
+<!-- ============ DEFECTOS ============ -->
+<section id="defectos" class="dark" aria-labelledby="t-def">
+  <div class="wrap">
+    <p class="eyebrow">Defectos refractivos</p>
+    <h2 class="title" id="t-def">Qué ves, por qué pasa y <em>qué lente</em> lo corrige</h2>
+    <p class="lead">Elige un defecto visual y compara cómo se ve el mundo sin corrección y con el lente adecuado. Es una simulación ilustrativa: tu fórmula real la define la optómetra.</p>
+    <div class="dx">
+      <div class="dx-tabs" id="dTabs" role="tablist" aria-label="Defectos visuales"></div>
+      <div class="dx-panel" id="dPanel" role="tabpanel" aria-live="polite">
+        <div class="dx-head"><h3 id="dName"></h3><p id="dTag"></p></div>
+        <div class="dx-viz">
+          <div class="viz-card">
+            <p class="viz-t">Así lo ves</p>
+            <div class="scene" id="scene">
+              <div class="sc-far" id="scFar"><span class="sign" aria-hidden="true">PARE</span><div><b>Letrero a 30 metros</b><small>Calle principal</small></div></div>
+              <div class="sc-near" id="scNear"><h4>Para leer de cerca</h4><p>Un control visual a tiempo ayuda a detectar cambios en tu graduación antes de que afecten tu trabajo, tus estudios o tu conducción.</p></div>
+            </div>
+          </div>
+          <div class="viz-card">
+            <p class="viz-t">Así enfoca la luz</p>
+            <svg id="dEye" viewBox="0 0 580 260" role="img" aria-label="Esquema del ojo"></svg>
+            <p class="cap" id="eyeCap"></p>
+          </div>
+        </div>
+        <div class="viz-ctl">
+          <div class="toggle" id="dToggle" role="group" aria-label="Con o sin lentes">
+            <button type="button" data-c="0" aria-pressed="true">Sin corrección</button>
+            <button type="button" data-c="1" aria-pressed="false">Con lentes</button>
+          </div>
+          <label class="slider"><span>Intensidad del defecto: <b id="dSliderLbl">Moderada</b></span><input id="dSlider" type="range" min="20" max="100" value="60"></label>
+        </div>
+        <div class="dx-info">
+          <div><h4>Qué pasa en el ojo</h4><p id="dWhat"></p></div>
+          <div><h4>Cómo se siente</h4><ul id="dFeel"></ul></div>
+          <div><h4>Lente recomendado y precios</h4><ul class="rec" id="dLens"></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LENTES Y PRECIOS ============ -->
+<section id="lentes" aria-labelledby="t-len">
+  <div class="wrap">
+    <p class="eyebrow">Lentes y precios</p>
+    <h2 class="title" id="t-len">El lente justo para <em>tu forma de vivir</em></h2>
+    <p class="lead">Rangos de precio orientativos para cada tipo de lente. El valor final depende de tu fórmula, el material y los tratamientos que recomiende la optómetra.</p>
+    <div class="lens-grid" id="lensGrid"></div>
+    <p class="note" id="pricesNote"></p>
+  </div>
+</section>
+
+<!-- ============ COTIZADOR ============ -->
+<section id="cotizar" class="paper2" aria-labelledby="t-cot">
+  <div class="wrap">
+    <p class="eyebrow">Cotizador</p>
+    <h2 class="title" id="t-cot">Arma tu <em>cotización</em> estimada</h2>
+    <p class="lead">Obtén un rango de precio en un minuto. No reemplaza el examen: la recomendación final del lente la hace nuestra optómetra.</p>
+    <div class="q-grid">
+      <form class="q-form" id="qForm" novalidate>
+        <fieldset>
+          <legend>1 · Tu montura</legend>
+          <select id="qFrame" class="field" aria-label="Montura"></select>
+          <p class="hint" id="qHint"></p>
+        </fieldset>
+        <fieldset>
+          <legend>2 · Tipo de lente</legend>
+          <div class="q-lens" id="qLens"></div>
+        </fieldset>
+        <fieldset id="qExtrasBox">
+          <legend>3 · Adicionales</legend>
+          <div class="q-extras" id="qExtras"></div>
+        </fieldset>
+        <fieldset>
+          <legend>4 · Tus datos</legend>
+          <div class="two">
+            <label>Nombre<input id="qName" class="field" type="text" autocomplete="name" placeholder="Tu nombre"></label>
+            <label>WhatsApp (opcional)<input id="qPhone" class="field" type="tel" autocomplete="tel" placeholder="Tu número"></label>
+          </div>
+          <label class="check"><input id="qRx" type="checkbox"> Ya tengo una fórmula vigente</label>
+          <label>Cuéntanos qué necesitas<textarea id="qNotes" class="field" rows="3" placeholder="Por ejemplo: trabajo muchas horas frente al computador y me duelen los ojos."></textarea></label>
+        </fieldset>
+      </form>
+      <aside class="q-sum" aria-live="polite">
+        <p class="eyebrow">Tu estimado</p>
+        <div id="qSum"></div>
+        <div class="q-actions">
+          <a class="btn btn-gold" id="qWa" href="#cotizar" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button class="btn btn-line" id="qCopy" type="button">Copiar mi solicitud</button>
+        </div>
+        <p class="hint" id="qWaHint"></p>
+        <details class="q-prev"><summary>Ver el mensaje</summary><pre id="qMsg"></pre></details>
+        <p class="disc">Estimado orientativo, no es una oferta. El lente adecuado depende de tu examen visual y de la recomendación de la optómetra.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAMEN ============ -->
+<section id="examen" class="dark" aria-labelledby="t-ex">
+  <div class="wrap">
+    <p class="eyebrow">Examen visual computarizado</p>
+    <h2 class="title" id="t-ex">Cómo es tu examen, <em>paso a paso</em></h2>
+    <p class="lead">Rápido, sin dolor y explicado con palabras claras. Esto es lo que sucede desde que llegas hasta que sales con tu fórmula.</p>
+    <div class="ex">
+      <ol class="ex-steps" id="exSteps"></ol>
+      <div class="ex-panel" id="exPanel" aria-live="polite"></div>
+    </div>
+    <div class="ex-tips">
+      <h3>Antes de venir</h3>
+      <ul>
+        <li>Trae tus gafas actuales y tu fórmula anterior, si las tienes.</li>
+        <li>Anota los medicamentos que tomas y tus antecedentes de salud.</li>
+        <li>Si usas lentes de contacto, pregunta si debes quitártelos antes del examen.</li>
+        <li>Cuéntanos cuántas horas pasas frente a pantallas y en qué trabajas.</li>
+      </ul>
+      <p class="disc">Recorrido general de un examen visual computarizado. Los pasos pueden variar según cada persona.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APRENDE ============ -->
+<section id="aprende" aria-labelledby="t-ap">
+  <div class="wrap">
+    <p class="eyebrow">Aprende</p>
+    <h2 class="title" id="t-ap">Cuida tu visión, <em>entiéndela</em></h2>
+    <p class="lead">Respuestas cortas a las preguntas que más nos hacen en consulta.</p>
+    <div class="tabs" id="aTabs" role="tablist" aria-label="Temas"></div>
+
+    <div class="apanel" id="pOrigin" role="tabpanel">
+      <div class="two-col">
+        <div>
+          <h3>¿Por qué se dan los defectos refractivos?</h3>
+          <p>Para ver nítido, la luz debe enfocarse exactamente sobre la retina. Eso depende de tres piezas: la forma de la córnea, el poder del cristalino y el largo del ojo. Cuando una de ellas no coincide, la imagen se desenfoca.</p>
+          <ul class="bul">
+            <li><b>Ojo más largo de lo normal:</b> la luz se enfoca antes de la retina y aparece la miopía.</li>
+            <li><b>Ojo más corto:</b> el foco cae detrás de la retina y aparece la hipermetropía.</li>
+            <li><b>Curvatura irregular de la córnea o del cristalino:</b> produce astigmatismo.</li>
+            <li><b>Edad:</b> hacia los 40 el cristalino pierde flexibilidad y aparece la presbicia.</li>
+          </ul>
+          <p>Influyen la herencia, el tiempo de trabajo de cerca y, en niños, pasar poco tiempo al aire libre. Por eso el control periódico importa.</p>
+        </div>
+        <div class="viz-card light">
+          <p class="viz-t">Cambia el largo del ojo</p>
+          <svg id="oEye" viewBox="0 0 580 260" role="img" aria-label="Esquema de un ojo con largo variable"></svg>
+          <label class="slider"><span>Largo del ojo: <b id="oLabel"></b></span><input id="oRange" type="range" min="0" max="100" value="50"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="apanel" id="pFreq" role="tabpanel" hidden>
+      <div class="two-col">
+        <div>
+          <h3>¿Cada cuánto debo hacerme el examen?</h3>
+          <p>Cuéntanos tu caso y te damos una orientación general. La frecuencia exacta la define tu optómetra.</p>
+          <fieldset class="opts"><legend>Tu edad</legend>
+            <label class="opt"><input type="radio" name="fAge" value="nino"><span>Niño o adolescente</span></label>
+            <label class="opt"><input type="radio" name="fAge" value="a1" checked><span>18 a 39 años</span></label>
+            <label class="opt"><input type="radio" name="fAge" value="a2"><span>40 a 64 años</span></label>
+            <label class="opt"><input type="radio" name="fAge" value="a3"><span>65 años o más</span></label>
+          </fieldset>
+          <fieldset class="opts"><legend>Marca lo que aplique</legend>
+            <label class="opt"><input type="checkbox" id="fLens"><span>Ya uso gafas o lentes de contacto</span></label>
+            <label class="opt"><input type="checkbox" id="fRisk"><span>Tengo diabetes, hipertensión o antecedentes familiares de glaucoma</span></label>
+            <label class="opt"><input type="checkbox" id="fScr"><span>Paso muchas horas frente a pantallas</span></label>
+            <label class="opt"><input type="checkbox" id="fSym"><span>Tengo dolor de cabeza, visión borrosa o molestias en los ojos</span></label>
+          </fieldset>
+        </div>
+        <div class="freq-res" id="fRes" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="apanel" id="pGlasses" role="tabpanel" hidden>
+      <h3>Cuidados de tus gafas</h3>
+      <p>Marca lo que ya haces y mira cuánto cuidas tus lentes.</p>
+      <ul class="care" id="careG"></ul>
+      <div class="meter"><span id="careGLbl"></span><i><b id="careGBar"></b></i></div>
+    </div>
+
+    <div class="apanel" id="pContacts" role="tabpanel" hidden>
+      <h3>Cuidados de los lentes de contacto</h3>
+      <p>La higiene es la mejor protección para tus ojos.</p>
+      <ul class="care" id="careC"></ul>
+      <div class="meter"><span id="careCLbl"></span><i><b id="careCBar"></b></i></div>
+    </div>
+
+    <div class="apanel" id="pScreens" role="tabpanel" hidden>
+      <div class="two-col">
+        <div>
+          <h3>Pantallas y fatiga visual</h3>
+          <p>La regla 20-20-20: cada 20 minutos, mira algo que esté a unos 6 metros durante 20 segundos. Pruébala ahora.</p>
+          <ul class="bul">
+            <li>Parpadea con frecuencia: frente a una pantalla parpadeamos menos y el ojo se seca.</li>
+            <li>Ubica la pantalla a un brazo de distancia y un poco por debajo de tus ojos.</li>
+            <li>Ajusta el brillo al de tu entorno y evita reflejos.</li>
+            <li>Si trabajas horas frente al computador y tienes más de 40, consulta por lentes ocupacionales.</li>
+          </ul>
+        </div>
+        <div class="timer">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#e3dbc4" stroke-width="6"/><circle id="tRing" cx="60" cy="60" r="52" fill="none" stroke="#a67f26" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg>
+          <div class="tn" id="tNum">20</div>
+          <p id="tMsg">Listo para empezar</p>
+          <button class="btn btn-ink" id="tBtn" type="button">Empezar descanso de 20 s</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOSOTROS ============ -->
+<section id="nosotros" class="dark" aria-labelledby="t-nos">
+  <div class="wrap">
+    <p class="eyebrow">Quiénes somos</p>
+    <h2 class="title" id="t-nos">Más de diez años cuidando <em>cómo ves el mundo</em></h2>
+    <div class="nos-grid">
+      <div class="story" id="storyBox"></div>
+      <ol class="timeline">
+        <li><b>Hace más de 10 años</b><span>Primeras brigadas de salud visual en empresas.</span></li>
+        <li><b>Años de trabajo extramural</b><span>Llegamos a equipos y organizaciones en sus propios espacios de trabajo.</span></li>
+        <li><b>15 de agosto de 2026</b><span>Abrimos nuestro punto físico en Palmira.</span></li>
+      </ol>
+    </div>
+    <div class="pillars">
+      <div><h4>Atención personalizada</h4><p>Escuchamos cómo vives y trabajas antes de recomendar un lente.</p></div>
+      <div><h4>Criterio profesional</h4><p>La recomendación final siempre la hace la optómetra, con tu examen en la mano.</p></div>
+      <div><h4>Elegancia en cada detalle</h4><p>Monturas y lentes elegidos para que veas bien y te veas mejor.</p></div>
+    </div>
+    <div id="teamBox" hidden>
+      <h3 class="sub">Nuestro equipo</h3>
+      <div class="team" id="teamGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section id="galeria" aria-labelledby="t-gal">
+  <div class="wrap">
+    <p class="eyebrow">Galería</p>
+    <h2 class="title" id="t-gal">Un vistazo a <em>nuestra óptica</em></h2>
+    <p class="lead">Nuestro espacio, las personas que confían en nosotros y el trabajo que hacemos en las empresas.</p>
+    <div class="tabs" id="gTabs" role="tablist" aria-label="Categorías de la galería"></div>
+    <div class="gal" id="gGrid"></div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section id="ubicacion" class="dark" aria-labelledby="t-ub">
+  <div class="wrap">
+    <p class="eyebrow">Ubicación</p>
+    <h2 class="title" id="t-ub">Te esperamos <em>en Palmira</em></h2>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <h3>Visítanos</h3>
+        <p class="addr" id="locAddr"></p>
+        <div class="loc-btns">
+          <a class="btn btn-gold sm" id="locMaps" href="#ubicacion" target="_blank" rel="noopener">Cómo llegar en Google Maps</a>
+          <a class="btn btn-line sm" id="locWa" href="#ubicacion" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
+        </div>
+        <h3 class="mt">Horario <span class="status" id="locStatus"></span></h3>
+        <table class="hours" id="locHours"></table>
+        <div class="contact" id="locContact"></div>
+      </div>
+      <div class="loc-media">
+        <div class="vid" id="vidBox"></div>
+        <p class="cap">Mira el recorrido para llegar a la óptica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="fb">HR VISIÓN EMPRESARIAL ÓPTICA</p>
+      <p>Palmira · Salud visual, lentes y monturas.</p>
+    </div>
+    <div id="ftSocial" class="social"></div>
+    <p class="copy">© 2026 HR Visión Empresarial Óptica. Los precios y valores mostrados son orientativos.</p>
+  </div>
+</footer>
+
+<a class="fab wa-fab" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.500A8.200 8.200 0 0 1 8.300 18.900L4 20l1.200-4A8.200 8.200 0 1 1 20 11.500Z"/><path d="M9 9.500c.3 2.600 2.900 5.200 5.500 5.500l1.300-1.400-2-1-.8.800c-.8-.4-1.700-1.300-2.100-2.100l.8-.8-1-2L9 9.500Z"/></svg>
+</a>
+<button class="q-pill" id="qPill" type="button" hidden><span id="qPillTxt"></span> <b>Ver cotización</b></button>
+<button class="fab admin-fab" id="adminFab" type="button" aria-label="Administrar la página" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4"/></svg>
+  <span>Administrar</span>
+</button>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="m-in" id="mIn"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="adminRoot"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
