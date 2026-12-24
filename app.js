@@ -40,6 +40,7 @@ const INFO={
   ocup:{ic:'screen',short:'Pensado para oficina y pantallas.',use:'Amplía la zona de distancia intermedia y cerca para trabajar cómodo frente al computador, con menos esfuerzo de ojos y cuello.',ideal:'Personas con presbicia que pasan horas frente a pantallas o en un escritorio.'},
   contacto:{ic:'contact',short:'Corrección sin montura.',use:'Lentes blandos desechables, tóricos para astigmatismo o multifocales. La optómetra define el tipo, el tiempo de uso y los controles.',ideal:'Quienes buscan libertad para el deporte, la estética o actividades sin gafas.'}
 };
+const LI=l=>INFO[l.id]||{ic:'eye',short:l.desc||'',use:l.desc||'',ideal:l.ideal||'Según la recomendación de la optómetra.'};
 const DEF_S=()=>({
   demo:true,whatsapp:'',phone:'',email:'',address:'',city:'Palmira',mapsUrl:'',
   hours:DAYS.map(d=>({d,o:'',c:'',x:false})),
@@ -72,7 +73,7 @@ function mergeS(d){
   ['hours','lenses','extras','team'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=D[k]});
   if(o.hours.length!==7)o.hours=D.hours;
   D.lenses.forEach(l=>{if(!o.lenses.some(x=>x.id===l.id))o.lenses.push(l)});
-  o.lenses=D.lenses.map(l=>o.lenses.find(x=>x.id===l.id)||l);
+  o.lenses=[...D.lenses.map(l=>o.lenses.find(x=>x.id===l.id)||l),...o.lenses.filter(x=>x&&x.id&&!D.lenses.some(l=>l.id===x.id))];
   return o;
 }
 const SAMPLE=[
@@ -121,10 +122,18 @@ function swatch(f){
   if(f.fams.includes('Transparente')&&c.length===1)return 'linear-gradient(135deg,#ffffff 45%,#dfe7ea 45% 55%,#ffffff 55%)';
   return c.length>1?`linear-gradient(135deg,${c[0]} 50%,${c[1]} 50%)`:(c[0]||'#ddd');
 }
+let SITE=false;
+async function loadSite(){
+  try{
+    const r=await fetch('sitio.json',{cache:'no-cache'});if(!r.ok)return;
+    const d=await r.json();if(!d||typeof d!=='object')return;
+    SITE=true;S=mergeS(d);S.demo=false;renderData();
+  }catch(e){}
+}
 async function loadCatalog(){
   try{
     const r=await fetch('monturas.json',{cache:'no-cache'});if(!r.ok)return;
-    const a=await r.json();if(!Array.isArray(a)||!a.length)return;
+    const a=(await r.json()).filter(m=>m&&!m.vendida);if(!a.length)return;
     CAT=a.map(toFrame);$('#demoBar').hidden=true;renderFramesAll();
   }catch(e){}
 }
@@ -345,7 +354,7 @@ function lbStep(d){lbI=(lbI+d+lbList.length)%lbList.length;lbShow()}
 /* ================= tipos de lente y precios ================= */
 const range=l=>{const a=l.min||0,b=l.max||0;if(!a&&!b)return 'Consultar';if(a&&b&&a!==b)return `${money(a)} – ${money(b)}`;return money(a||b)};
 function renderLenses(){
-  $('#lensGrid').innerHTML=S.lenses.map(l=>{const i=INFO[l.id];return `<article class="lc"><div class="ic">${svgI(i.ic)}</div><h3>${esc(l.name)}</h3><p>${esc(i.use)}</p><p class="ideal"><b>Ideal para:</b> ${esc(i.ideal)}</p><div class="pr"><small>Rango de precio</small><strong>${range(l)}</strong></div></article>`}).join('')
+  $('#lensGrid').innerHTML=S.lenses.map(l=>{const i=LI(l);return `<article class="lc"><div class="ic">${svgI(i.ic)}</div><h3>${esc(l.name)}</h3><p>${esc(i.use)}</p><p class="ideal"><b>Ideal para:</b> ${esc(i.ideal)}</p><div class="pr"><small>Rango de precio</small><strong>${range(l)}</strong></div></article>`}).join('')
    +`<article class="ext" style="grid-column:1/-1"><h3>Adicionales para tus lentes</h3><p class="note" style="margin-top:6px">Se suman al precio del lente según lo que recomiende la optómetra.</p><ul>${S.extras.map(x=>`<li><b style="font-weight:400">${esc(x.name)}</b><span>${range(x)}</span></li>`).join('')}</ul></article>`;
   $('#pricesNote').textContent=S.pricesNote||'';
 }
@@ -356,7 +365,7 @@ function renderQuoteOptions(){
   if(Q.frame&&Q.frame!=='own'&&!fr.some(f=>f.id===Q.frame))Q.frame='';
   sel.innerHTML=`<option value="">Aún no elijo, quiero asesoría</option><option value="own">Traigo mi propia montura</option>`+fr.map(f=>`<option value="${esc(f.id)}">${esc(f.qname||f.name)} · ${f.price?money(f.price):'consultar precio'}</option>`).join('');
   sel.value=Q.frame;
-  $('#qLens').innerHTML=S.lenses.map(l=>`<label class="${Q.lens===l.id?'on':''}"><input type="radio" name="qlens" value="${l.id}"${Q.lens===l.id?' checked':''}><b>${esc(l.name)}</b><small>${esc(INFO[l.id].short)}</small><em>${range(l)}</em></label>`).join('')
+  $('#qLens').innerHTML=S.lenses.map(l=>`<label class="${Q.lens===l.id?'on':''}"><input type="radio" name="qlens" value="${l.id}"${Q.lens===l.id?' checked':''}><b>${esc(l.name)}</b><small>${esc(LI(l).short)}</small><em>${range(l)}</em></label>`).join('')
    +`<label class="${Q.lens==='asesoria'?'on':''}"><input type="radio" name="qlens" value="asesoria"${Q.lens==='asesoria'?' checked':''}><b>No estoy segura(o)</b><small>Prefiero que me oriente la optómetra.</small><em>Sin costo</em></label>`;
   $('#qExtras').innerHTML=S.extras.map(x=>`<label class="${Q.extras.has(x.id)?'on':''}"><span>${esc(x.name)}</span><em>${range(x)}</em><input type="checkbox" value="${esc(x.id)}"${Q.extras.has(x.id)?' checked':''}></label>`).join('');
 }
@@ -640,11 +649,11 @@ function renderLocation(){
   const wf=$('#waFab');wf.hidden=!n;if(n)wf.href=`https://wa.me/${n}`;
   // horario
   const t=todayIdx(),hasAny=S.hours.some(h=>h.x||(h.o&&h.c));
-  $('#locHours').innerHTML=hasAny?S.hours.map((h,i)=>`<tr class="${i===t?'today':''}"><td>${DAYS[i]}</td><td>${h.x||!(h.o&&h.c)?'Cerrado':`${fmt12(h.o)} – ${fmt12(h.c)}`}</td></tr>`).join(''):'<tr><td colspan="2" style="text-align:left">Escríbenos para confirmar el horario de atención.</td></tr>';
+  $('#locHours').innerHTML=hasAny?S.hours.map((h,i)=>`<tr class="${i===t?'today':''}"><td>${DAYS[i]}</td><td>${h.x||!(h.o&&h.c)?'Cerrado':`${fmt12(h.o)} – ${fmt12(h.c)}${h.o2&&h.c2?` y ${fmt12(h.o2)} – ${fmt12(h.c2)}`:''}`}</td></tr>`).join(''):'<tr><td colspan="2" style="text-align:left">Escríbenos para confirmar el horario de atención.</td></tr>';
   const st=$('#locStatus');
   if(hasAny){
     const h=S.hours[t],d=new Date(Date.now()-5*3600*1000),now=d.getUTCHours()*60+d.getUTCMinutes();
-    const o=toMin(h.o),c=toMin(h.c),open=!h.x&&o!=null&&c!=null&&now>=o&&now<c;
+    const o=toMin(h.o),c=toMin(h.c),o2=toMin(h.o2),c2=toMin(h.c2),open=!h.x&&((o!=null&&c!=null&&now>=o&&now<c)||(o2!=null&&c2!=null&&now>=o2&&now<c2));
     st.hidden=false;st.textContent=open?'Abierto ahora':'Cerrado ahora';st.className='status'+(open?' open':'');
   }else st.hidden=true;
   // contacto
@@ -925,8 +934,8 @@ async function initCloud(){
   const cl=window.claude;
   const local=()=>{
     P.mode='local';const d=lsLoad();
-    if(d){S=mergeS(d.S);FR=(d.FR||[]).slice().sort(byNew);GA=(d.GA||[]).slice().sort(byNew)}
-    setAdmin(location.hash==='#admin');renderData();
+    if(d&&!SITE){S=mergeS(d.S);FR=(d.FR||[]).slice().sort(byNew);GA=(d.GA||[]).slice().sort(byNew)}
+    setAdmin(false);renderData();
   };
   if(!cl||!cl.use){local();return}
   let db=null,user=null,assets=null;
@@ -943,10 +952,13 @@ async function initCloud(){
 function boot(){
   initNav();initLens();initFrames();initModal();initQuote();initDefects();initExam();initLearn();initGallery();
   $('#adminFab').addEventListener('click',openAdmin);
-  addEventListener('hashchange',()=>{if(location.hash==='#admin'&&P.mode==='local'){setAdmin(true);openAdmin()}});
+  const gh=()=>{if(location.hash==='#admin'&&P.mode==='local'&&window.HRAdmin)window.HRAdmin.open()};
+  addEventListener('hashchange',gh);setTimeout(gh,0);
   renderData();
   initCloud();
+  loadSite();
   loadCatalog();
 }
+window.HRBase={DEF_S,DAYS,INFO};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

@@ -1,0 +1,143 @@
+{
+  "demo": false,
+  "whatsapp": "3167843677",
+  "phone": "316 784 3677",
+  "email": "",
+  "address": "Carrera 1 #32A-14, barrio Popular Modelo",
+  "city": "Palmira, Valle",
+  "mapsUrl": "",
+  "hours": [
+    {
+      "d": "Lunes",
+      "o": "09:00",
+      "c": "12:00",
+      "o2": "14:00",
+      "c2": "17:30",
+      "x": false
+    },
+    {
+      "d": "Martes",
+      "o": "09:00",
+      "c": "12:00",
+      "o2": "14:00",
+      "c2": "17:30",
+      "x": false
+    },
+    {
+      "d": "Miércoles",
+      "o": "09:00",
+      "c": "12:00",
+      "o2": "14:00",
+      "c2": "17:30",
+      "x": false
+    },
+    {
+      "d": "Jueves",
+      "o": "09:00",
+      "c": "12:00",
+      "o2": "14:00",
+      "c2": "17:30",
+      "x": false
+    },
+    {
+      "d": "Viernes",
+      "o": "09:00",
+      "c": "12:00",
+      "o2": "14:00",
+      "c2": "17:30",
+      "x": false
+    },
+    {
+      "d": "Sábado",
+      "o": "09:00",
+      "c": "13:00",
+      "o2": "",
+      "c2": "",
+      "x": false
+    },
+    {
+      "d": "Domingo",
+      "o": "",
+      "c": "",
+      "o2": "",
+      "c2": "",
+      "x": true
+    }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/hr_visionempresarial/",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "story": "Empezamos llevando la salud visual hasta donde estaban las personas. Durante más de una década organizamos brigadas de salud visual en empresas y trabajamos de forma extramural, acompañando a equipos completos en sus propios lugares de trabajo.\n\nEl 15 de agosto de 2026 abrimos nuestro punto físico en Palmira. Es el siguiente paso natural: un espacio propio, elegante y cercano, donde cada persona recibe examen, asesoría y lentes pensados para su vida diaria.",
+  "video": {
+    "asset": "",
+    "url": ""
+  },
+  "pricesNote": "Valores aproximados en pesos colombianos (COP). El precio final depende de la montura, tu fórmula y los tratamientos, y lo confirma la optómetra después de tu examen.",
+  "lenses": [
+    {
+      "id": "mono",
+      "name": "Monofocal",
+      "min": 90000,
+      "max": 260000
+    },
+    {
+      "id": "bifocal",
+      "name": "Bifocal",
+      "min": 140000,
+      "max": 340000
+    },
+    {
+      "id": "prog",
+      "name": "Progresivo",
+      "min": 380000,
+      "max": 1100000
+    },
+    {
+      "id": "ocup",
+      "name": "Ocupacional",
+      "min": 240000,
+      "max": 560000
+    },
+    {
+      "id": "contacto",
+      "name": "Lentes de contacto",
+      "min": 60000,
+      "max": 190000
+    }
+  ],
+  "extras": [
+    {
+      "id": "ar",
+      "name": "Antirreflejo",
+      "min": 40000,
+      "max": 90000
+    },
+    {
+      "id": "azul",
+      "name": "Filtro de luz azul",
+      "min": 50000,
+      "max": 120000
+    },
+    {
+      "id": "foto",
+      "name": "Fotocromático",
+      "min": 110000,
+      "max": 260000
+    },
+    {
+      "id": "poli",
+      "name": "Policarbonato (más resistente)",
+      "min": 40000,
+      "max": 100000
+    },
+    {
+      "id": "hi",
+      "name": "Alto índice (más delgado)",
+      "min": 90000,
+      "max": 260000
+    }
+  ],
+  "team": []
+}
